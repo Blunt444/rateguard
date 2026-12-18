@@ -1,0 +1,147 @@
+# Created at 2026-12-18T22:37:21.672
+Dec 18, 2026 10:37:21 PM org.junit.platform.launcher.core.DefaultLauncher handleThrowable
+
+# Created at 2026-12-18T22:37:21.673
+WARNING: TestEngine with ID 'junit-jupiter' failed to discover tests
+
+# Created at 2026-12-18T22:37:21.673
+org.junit.platform.commons.JUnitException: OutputDirectoryCreator not available; probably due to unaligned versions of the junit-platform-engine and junit-platform-launcher jars on the classpath/module path.
+
+# Created at 2026-12-18T22:37:21.674
+	at org.junit.platform.engine.EngineDiscoveryRequest.getOutputDirectoryCreator(EngineDiscoveryRequest.java:109)
+
+# Created at 2026-12-18T22:37:21.675
+	at org.junit.jupiter.engine.JupiterTestEngine.discover(JupiterTestEngine.java:68)
+
+# Created at 2026-12-18T22:37:21.676
+	at org.junit.platform.launcher.core.DefaultLauncher.discoverEngineRoot(DefaultLauncher.java:168)
+
+# Created at 2026-12-18T22:37:21.676
+	at org.junit.platform.launcher.core.DefaultLauncher.discoverRoot(DefaultLauncher.java:155)
+
+# Created at 2026-12-18T22:37:21.677
+	at org.junit.platform.launcher.core.DefaultLauncher.discover(DefaultLauncher.java:120)
+
+# Created at 2026-12-18T22:37:21.677
+	at org.apache.maven.surefire.junitplatform.TestPlanScannerFilter.accept(TestPlanScannerFilter.java:56)
+
+# Created at 2026-12-18T22:37:21.679
+	at org.apache.maven.surefire.util.DefaultScanResult.applyFilter(DefaultScanResult.java:102)
+
+# Created at 2026-12-18T22:37:21.679
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:129)
+
+# Created at 2026-12-18T22:37:21.679
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:117)
+
+# Created at 2026-12-18T22:37:21.680
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+
+# Created at 2026-12-18T22:37:21.681
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+
+# Created at 2026-12-18T22:37:21.682
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+
+# Created at 2026-12-18T22:37:21.682
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+
+# Created at 2026-12-18T22:37:21.683
+
+
+# Created at 2026-12-18T22:37:21.684
+Dec 18, 2026 10:37:21 PM org.junit.platform.launcher.core.DefaultLauncher handleThrowable
+
+# Created at 2026-12-18T22:37:21.684
+WARNING: TestEngine with ID 'junit-jupiter' failed to discover tests
+
+# Created at 2026-12-18T22:37:21.685
+org.junit.platform.commons.JUnitException: OutputDirectoryCreator not available; probably due to unaligned versions of the junit-platform-engine and junit-platform-launcher jars on the classpath/module path.
+
+# Created at 2026-12-18T22:37:21.686
+	at org.junit.platform.engine.EngineDiscoveryRequest.getOutputDirectoryCreator(EngineDiscoveryRequest.java:109)
+
+# Created at 2026-12-18T22:37:21.687
+	at org.junit.jupiter.engine.JupiterTestEngine.discover(JupiterTestEngine.java:68)
+
+# Created at 2026-12-18T22:37:21.687
+	at org.junit.platform.launcher.core.DefaultLauncher.discoverEngineRoot(DefaultLauncher.java:168)
+
+# Created at 2026-12-18T22:37:21.688
+	at org.junit.platform.launcher.core.DefaultLauncher.discoverRoot(DefaultLauncher.java:155)
+
+# Created at 2026-12-18T22:37:21.688
+	at org.junit.platform.launcher.core.DefaultLauncher.discover(DefaultLauncher.java:120)
+
+# Created at 2026-12-18T22:37:21.689
+	at org.apache.maven.surefire.junitplatform.TestPlanScannerFilter.accept(TestPlanScannerFilter.java:56)
+
+# Created at 2026-12-18T22:37:21.690
+	at org.apache.maven.surefire.util.DefaultScanResult.applyFilter(DefaultScanResult.java:102)
+
+# Created at 2026-12-18T22:37:21.691
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.scanClasspath(JUnitPlatformProvider.java:129)
+
+# Created at 2026-12-18T22:37:21.691
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:117)
+
+# Created at 2026-12-18T22:37:21.692
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+
+# Created at 2026-12-18T22:37:21.693
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+
+# Created at 2026-12-18T22:37:21.694
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+
+# Created at 2026-12-18T22:37:21.694
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+
+# Created at 2026-12-18T22:37:21.694
+
+
+# Created at 2026-12-18T22:37:21.695
+Dec 18, 2026 10:37:21 PM org.junit.platform.launcher.core.DefaultLauncher handleThrowable
+
+# Created at 2026-12-18T22:37:21.696
+WARNING: TestEngine with ID 'junit-jupiter' failed to discover tests
+
+# Created at 2026-12-18T22:37:21.696
+org.junit.platform.commons.JUnitException: OutputDirectoryCreator not available; probably due to unaligned versions of the junit-platform-engine and junit-platform-launcher jars on the classpath/module path.
+
+# Created at 2026-12-18T22:37:21.697
+	at org.junit.platform.engine.EngineDiscoveryRequest.getOutputDirectoryCreator(EngineDiscoveryRequest.java:109)
+
+# Created at 2026-12-18T22:37:21.698
+	at org.junit.jupiter.engine.JupiterTestEngine.discover(JupiterTestEngine.java:68)
+
+# Created at 2026-12-18T22:37:21.698
+	at org.junit.platform.launcher.core.DefaultLauncher.discoverEngineRoot(DefaultLauncher.java:168)
+
+# Created at 2026-12-18T22:37:21.699
+	at org.junit.platform.launcher.core.DefaultLauncher.discoverRoot(DefaultLauncher.java:155)
+
+# Created at 2026-12-18T22:37:21.699
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+
+# Created at 2026-12-18T22:37:21.699
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:142)
+
+# Created at 2026-12-18T22:37:21.700
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:117)
+
+# Created at 2026-12-18T22:37:21.700
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+
+# Created at 2026-12-18T22:37:21.702
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+
+# Created at 2026-12-18T22:37:21.702
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+
+# Created at 2026-12-18T22:37:21.703
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+
+# Created at 2026-12-18T22:37:21.703
+
+
