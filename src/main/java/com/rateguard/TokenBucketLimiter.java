@@ -1,5 +1,8 @@
 package com.rateguard;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import com.rateguard.redis.RedisClient;
@@ -11,6 +14,22 @@ public class TokenBucketLimiter implements RateLimiter {
     private final int capacity;
     private final double refillPerSecond;
     public final static String key = "rg:tb:";
+    private final static String tokenBucketScript;
+
+    static {
+        try {
+            InputStream stream = TokenBucketLimiter.class.getResourceAsStream("/lua/token_bucket.lua");
+
+            if (stream == null) {
+                throw new IllegalStateException("Failed to load token_bucket.lua. Path used: /lua/token_bucket.lua");
+            }
+
+            tokenBucketScript = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            // System.out.println("Error: " + e.getMessage());
+            throw new ExceptionInInitializerError("could not load token_bucket.lua");
+        }
+    }
 
     public TokenBucketLimiter(int capacity, double refillPerSecond) {
         this.capacity = capacity;
@@ -23,39 +42,20 @@ public class TokenBucketLimiter implements RateLimiter {
 
             String clientKey = key + clientId;
 
-            List<String> time = j.time();
-            long seconds = Long.parseLong(time.get(0));
-            long micro = Long.parseLong(time.get(1));
-            double currSecond = seconds + micro / 1_000_000.0;
+            String result = (String) j.eval(tokenBucketScript, List.of(clientKey),
+                    List.of(String.valueOf(capacity), String.valueOf(refillPerSecond)));
 
-            String tokensString = j.hget(clientKey, "tokens");
-            String lastRefillString = j.hget(key + clientId, "lastRefill");
+            String[] parts = result.split("\t", 3);
 
-            if (tokensString == null && lastRefillString == null) {
-                j.hset(clientKey, "tokens", String.valueOf((capacity - 1)));
-                j.hset(clientKey, "lastRefill", String.valueOf(currSecond));
-                return new Result(true, capacity - 1, 0);
+            if (parts.length != 3) {
+                throw new IllegalStateException("Error: unexpected data for client(" + clientId + ") values: " + result);
             }
 
-            double lastRefill = Double.parseDouble(lastRefillString);
-            double tokens = Double.parseDouble(tokensString);
+            boolean allowed = parts[0].equals("1");
+            int tokens = (int) Double.parseDouble(parts[1]);
+            long retryAfterMs = (long) Double.parseDouble(parts[2]);
 
-            double elapsed = currSecond - lastRefill;
-            tokens = Math.min(tokens + elapsed * refillPerSecond, capacity);
-
-            boolean allowed = false;
-            long retryAfterMs = 0;
-            if (tokens >= 1) {
-                allowed = true;
-                tokens -= 1;
-            } else {
-                retryAfterMs = (long) Math.ceil((1 - tokens) / refillPerSecond * 1000);
-            }
-
-            j.hset(clientKey, "tokens", String.valueOf(tokens));
-            j.hset(clientKey, "lastRefill", String.valueOf(currSecond));
-
-            return new Result(allowed, (int) tokens, retryAfterMs);
+            return new Result(allowed, tokens, retryAfterMs);
         }
     }
 }
