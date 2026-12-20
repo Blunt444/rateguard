@@ -37,21 +37,31 @@ public class SlidingWindowLimiter implements RateLimiter {
 
             int count = 0;
             long firstOccurence = -1;
-            for(String client : clientIds){
+            for (String client : clientIds) {
                 String[] parts = client.split(":", 2);
-                if(clientId.equals(parts[1])){
-                    if(firstOccurence == -1) firstOccurence = Math.round(j.zscore(key, client));
+                if (clientId.equals(parts[1])) {
+                    if (firstOccurence == -1)
+                        firstOccurence = Math.round(j.zscore(key, client));
                     count++;
                 }
             }
 
-            if(count > limit){
-                long retryMs = Math.ceilDiv(Math.min(1, limit), windowMs);
-                return new Result(false, 0, );
+            long retryMs = 0;
+            boolean allowed = false;
+
+            if (count >= limit) {
+                long refillMs = Math.ceilDiv(windowMs, limit);
+                retryMs = Math.max(firstOccurence + refillMs, refillMs);
+                allowed = false;
+            } else {
+                j.zadd(key, present, clientKey);
+                allowed = true;
+                return new Result(true, limit - count - 1, retryMs);
             }
 
+            j.zremrangeByScore(key, "-inf", "(" + past);
+            return new Result(allowed, Math.max(limit - count - 1, 0), retryMs);
         }
 
-        return new Result(true, 0, 0);
     }
 }
