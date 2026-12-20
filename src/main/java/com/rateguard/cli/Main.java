@@ -1,31 +1,40 @@
 package com.rateguard.cli;
 
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 import com.rateguard.redis.RedisClient;
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-@Command(name = "rateguard", subcommands = {TokenBucketLimiterCli.class})
+@Command(name = "rateguard", subcommands = { TokenBucketLimiterCli.class })
 public class Main {
     public static Scanner sc = new Scanner(System.in);
-    public static void main(String[] args){
+    private static Pattern pattern = Pattern.compile("\\s+");
+
+    public static void main(String[] args) {
 
         CommandLine cmd = new CommandLine(new Main());
-        
-        while(true){
-            
-            System.out.print("rateguard> ");
-            
-            String command = sc.nextLine();
-            
-            if(command.isBlank()) continue;
-            if(command.equalsIgnoreCase("exit") && command.equalsIgnoreCase("quit")) break;
-            
-            cmd.execute(command.split(" "));
+
+        try {
+            while (true) {
+                System.out.print("rateguard> ");
+
+                if(!sc.hasNextLine()) break;
+
+                String command = sc.nextLine().trim();
+
+                if (command.isBlank())
+                    continue;
+                if (command.equalsIgnoreCase("exit") || command.equalsIgnoreCase("quit"))
+                    break;
+
+                cmd.execute(pattern.split(command));
+            }
+        } finally {
+            RedisClient.close();
         }
 
-        RedisClient.close();
     }
 }
