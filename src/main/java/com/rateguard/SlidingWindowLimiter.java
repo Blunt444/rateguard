@@ -23,7 +23,8 @@ public class SlidingWindowLimiter implements RateLimiter {
 
         try (Jedis j = RedisClient.get()) {
 
-            String clientKey = clientId + ":" + UUID.randomUUID();
+            String clientKey = UUID.randomUUID().toString();
+            String setKey = key + clientId;
 
             List<String> time = j.time();
             long seconds = Long.parseLong(time.get(0));
@@ -33,34 +34,25 @@ public class SlidingWindowLimiter implements RateLimiter {
 
             long past = present - windowMs;
 
-            List<String> clientIds = j.zrange(key, past, present);
+            j.zremrangeByScore(setKey, "-inf", "(" + past);
 
-            int count = 0;
-            long firstOccurence = -1;
-            for (String client : clientIds) {
-                String[] parts = client.split(":", 2);
-                if (clientId.equals(parts[1])) {
-                    if (firstOccurence == -1)
-                        firstOccurence = Math.round(j.zscore(key, client));
-                    count++;
-                }
-            }
-
+            long count = j.zcard(setKey);
             long retryMs = 0;
             boolean allowed = false;
 
             if (count >= limit) {
-                long refillMs = Math.ceilDiv(windowMs, limit);
-                retryMs = Math.max(firstOccurence + refillMs, refillMs);
+                retryMs = (long) j.zrangeWithScores(setKey, 0, 0).get(0).getScore() + windowMs - present + 1;
                 allowed = false;
             } else {
-                j.zadd(key, present, clientKey);
+                j.zadd(setKey, present, clientKey);
                 allowed = true;
-                return new Result(true, limit - count - 1, retryMs);
             }
 
-            j.zremrangeByScore(key, "-inf", "(" + past);
-            return new Result(allowed, Math.max(limit - count - 1, 0), retryMs);
+            int pad = 10;
+            long expireIn = Math.ceilDiv(windowMs, 1000) + pad;
+            j.expire(setKey, expireIn);
+
+            return new Result(allowed, Math.max((int) (limit - count - 1), 0), retryMs);
         }
 
     }
