@@ -41,6 +41,8 @@ public class TokenBucketLimiterCli implements Runnable {
             try (Jedis j = RedisClient.get()) {
                 j.hset(key, "capacity", String.valueOf(capacity));
                 j.hset(key, "refillPerSecond", String.valueOf(refillPerSecond));
+
+                System.out.println("Created a token bucket limiter with capacity: " + capacity + " refill per second: " + refillPerSecond + " token");
             }
         }
 
@@ -78,15 +80,6 @@ public class TokenBucketLimiterCli implements Runnable {
                 System.out.println("Client id is blank");
                 return;
             }
-
-            // if (parent.tbl == null) {
-            // System.out.println(
-            // "Create a token bucket with a capacity and refill per second before running
-            // the check");
-            // return;
-            // }
-
-            // Result result = parent.tbl.check(clientId);
 
             TokenBucketLimiter tbl = tbl();
 

@@ -8,7 +8,7 @@ import com.rateguard.redis.RedisClient;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-@Command(name = "rateguard", subcommands = { TokenBucketLimiterCli.class })
+@Command(name = "rateguard", subcommands = { TokenBucketLimiterCli.class, SlidingWindowLimiterCli.class })
 public class Main {
     public static Scanner sc = new Scanner(System.in);
     private static Pattern pattern = Pattern.compile("\\s+");
