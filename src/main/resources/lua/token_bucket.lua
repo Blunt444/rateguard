@@ -8,7 +8,7 @@ local micro = tonumber(time[2]);
 local currSecond = seconds + micro / 1000000;
 
 local pad = 60;
-local ttl = Math.ceil((capacity / refillPerSecond)) + pad;
+local ttl = math.ceil((capacity / refillPerSecond)) + pad;
 
 local tokensString = redis.call("HGET", clientKey, "tokens");
 local lastRefillString = redis.call("HGET",clientKey, "lastRefill");
