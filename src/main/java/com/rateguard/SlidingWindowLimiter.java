@@ -1,5 +1,8 @@
 package com.rateguard;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,6 +15,21 @@ public class SlidingWindowLimiter implements RateLimiter {
     private final int limit;
     private final long windowMs;
     public final static String key = "rg:sw:";
+    private final static String slidingWindowScript;
+
+    static {
+        try (InputStream stream = SlidingWindowLimiter.class.getResourceAsStream("/lua/sliding_window.lua");) {
+
+            if (stream == null) {
+                throw new IllegalStateException(
+                        "Failed to load sliding window lua script. Path used: /lua/sliding_window.lua");
+            }
+
+            slidingWindowScript = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new ExceptionInInitializerError("could not load sliding_window.lua");
+        }
+    }
 
     public SlidingWindowLimiter(int limit, long windowMs) {
         this.limit = limit;
@@ -26,33 +44,21 @@ public class SlidingWindowLimiter implements RateLimiter {
             String clientKey = UUID.randomUUID().toString();
             String setKey = key + clientId;
 
-            List<String> time = j.time();
-            long seconds = Long.parseLong(time.get(0));
-            long micro = Long.parseLong(time.get(1));
+            String result = (String) j.eval(slidingWindowScript, List.of(setKey),
+                    List.of(String.valueOf(windowMs), clientKey, String.valueOf(limit)));
 
-            long present = (seconds * 1000) + (micro / 1000);
+            String[] parts = result.split("\t", 3);
 
-            long past = present - windowMs;
-
-            j.zremrangeByScore(setKey, "-inf", "(" + past);
-
-            long count = j.zcard(setKey);
-            long retryMs = 0;
-            boolean allowed = false;
-
-            if (count >= limit) {
-                retryMs = (long) j.zrangeWithScores(setKey, 0, 0).get(0).getScore() + windowMs - present + 1;
-                allowed = false;
-            } else {
-                j.zadd(setKey, present, clientKey);
-                allowed = true;
+            if (parts.length != 3) {
+                throw new IllegalStateException(
+                        "Error unexprected data for client(" + clientId + ") values: " + result);
             }
 
-            int pad = 10;
-            long expireIn = Math.ceilDiv(windowMs, 1000) + pad;
-            j.expire(setKey, expireIn);
+            boolean allowed = parts[0].equals("1");
+            int remaining = Integer.parseInt(parts[1]);
+            long retryMs = Long.parseLong(parts[2]);
 
-            return new Result(allowed, Math.max((int) (limit - count - 1), 0), retryMs);
+            return new Result(allowed, remaining, retryMs);
         }
 
     }

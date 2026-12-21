@@ -17,9 +17,8 @@ public class TokenBucketLimiter implements RateLimiter {
     private final static String tokenBucketScript;
 
     static {
-        try {
-            InputStream stream = TokenBucketLimiter.class.getResourceAsStream("/lua/token_bucket.lua");
-
+        try (InputStream stream = TokenBucketLimiter.class.getResourceAsStream("/lua/token_bucket.lua");){
+             
             if (stream == null) {
                 throw new IllegalStateException("Failed to load token_bucket.lua. Path used: /lua/token_bucket.lua");
             }
