@@ -11,7 +11,7 @@ import redis.clients.jedis.Jedis;
 @Command(name = "tbl", subcommands = { TokenBucketLimiterCli.Check.class, TokenBucketLimiterCli.Create.class })
 public class TokenBucketLimiterCli implements Runnable {
 
-    private static String key = "rg:tb:config";
+    private static String key = "rg:config:tb";
 
     @Override
     public void run() {

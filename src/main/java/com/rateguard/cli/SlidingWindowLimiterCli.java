@@ -11,8 +11,9 @@ import redis.clients.jedis.Jedis;
 @Command(name = "swl", subcommands = { SlidingWindowLimiterCli.Check.class, SlidingWindowLimiterCli.Create.class })
 public class SlidingWindowLimiterCli implements Runnable {
 
-    private static String key = "rb:swl:config";
+    private static String key = "rg:config:swl:";
 
+    @Command(name = "check")
     public static class Check implements Runnable {
 
         @Option(names = { "-i", "--id" }, required = true)
@@ -54,11 +55,12 @@ public class SlidingWindowLimiterCli implements Runnable {
         }
     }
 
+    @Command(name = "create")
     public static class Create implements Runnable {
 
         @Option(names = { "-l", "--limit" }, required = true)
         int limit;
-        @Option(names = { "-w", "-windowMs" }, required = true)
+        @Option(names = { "-w", "--windowMs" }, required = true)
         long windowMs;
 
         @Override
@@ -70,6 +72,7 @@ public class SlidingWindowLimiterCli implements Runnable {
 
             if (windowMs <= 0) {
                 System.out.println("Window period must be greater than 0");
+                return;
             }
 
             try (Jedis j = RedisClient.get()) {
@@ -84,7 +87,7 @@ public class SlidingWindowLimiterCli implements Runnable {
 
     @Override
     public void run() {
-
+        System.out.println("Use swl create -l <x> -w <ms> or swl check --id <clientID>");
     }
 
 }
