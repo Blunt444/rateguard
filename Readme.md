@@ -88,6 +88,8 @@ mvn compile exec:java
 ```
 
 # Photos from live run
+![demo 1](images/demo1.png)
+![demo 2](images/demo2.png)
 
 The pdf version of the zine is available in **/images**
 
